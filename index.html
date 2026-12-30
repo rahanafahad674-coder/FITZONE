@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIU FITNESS - FITZONE & ROCKY AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#0b0e0b;color:#fff;
+ font-family:system-ui,-apple-system,Arial,sans-serif;
+ padding-bottom:84px;
+}
+header{
+ padding:16px 18px;
+ background:rgba(20,27,20,.94);
+ backdrop-filter:blur(10px);
+ display:flex;justify-content:space-between;align-items:center;
+ position:sticky;top:0;z-index:10;
+ border-bottom:1px solid #263326;
+}
+.logo{color:#a3ff12;font-size:22px;font-weight:900;letter-spacing:.5px}
+header span{color:#cbd5e1;font-size:12px;font-weight:600}
+.page{display:none;padding:16px;max-width:640px;margin:0 auto}
+.page.active{display:block}
+h2{color:#a3ff12;margin:14px 0 10px;font-size:18px;letter-spacing:.4px}
+h3{margin-bottom:6px;font-size:16px}
+p{color:#b6c2b6;line-height:1.5;font-size:13.5px}
+
+.hero{
+ position:relative;overflow:hidden;
+ padding:24px 18px;
+ background:linear-gradient(135deg,#1f311f,#0f140f);
+ border:1px solid #2c3e2c;
+ border-radius:16px;margin-bottom:16px;
+}
+.hero img.bg{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;opacity:.32;filter:contrast(1.15);
+}
+.hero-inner{position:relative;z-index:2}
+.hero h1{font-size:28px;line-height:1.1;margin-bottom:6px}
+.hero span{color:#a3ff12}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.card{
+ background:#161d16;padding:15px;
+ border:1px solid #273427;border-radius:14px;
+ transition:border-color .15s,transform .12s;
+}
+.card:active{transform:scale(.98)}
+.card.selected{border-color:#a3ff12;background:#1c281c}
+.card .emoji{font-size:26px}
+.card h3{color:#a3ff12;margin-top:8px;font-size:15px}
+
+.preview-box{
+ display:flex;gap:12px;align-items:center;
+ background:#111711;border:1px solid #a3ff12;
+ border-radius:14px;padding:12px;margin-bottom:14px;
+}
+.preview-box img{
+ width:90px;height:90px;border-radius:12px;object-fit:cover;
+ background:#0b0f0b;border:1px solid #2f402f;flex-shrink:0;
+}
+
+.stat-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.stat-pill{
+ background:#0d130d;border:1px solid #2b3a2b;
+ padding:6px 10px;border-radius:999px;font-size:12px;color:#e2e8f0;
+}
+.stat-pill b{color:#a3ff12}
+
+.bar{height:8px;background:#222d22;border-radius:999px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#a3ff12,#22c55e);width:0%;transition:width .25s}
+
+button{
+ background:#a3ff12;color:#0d120d;
+ border:0;padding:11px 13px;
+ border-radius:10px;font-weight:800;cursor:pointer;font-size:13px;
+}
+button.ghost{background:#1f291f;color:#e2e8f0;border:1px solid #334533}
+button.sm{padding:7px 10px;font-size:12px;border-radius:8px}
+.wide{width:100%;margin-top:10px}
+input,select{
+ width:100%;padding:12px;margin:6px 0;
+ background:#182018;color:#fff;
+ border:1px solid #3c4d3c;border-radius:10px;font-size:13.5px;
+}
+.chat{
+ background:#141b14;border:1px solid #273427;
+ border-radius:14px;padding:14px;margin:12px 0;
+ min-height:110px;line-height:1.55;font-size:13.5px;white-space:pre-wrap;
+}
+
+nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:rgba(20,27,20,.96);backdrop-filter:blur(12px);
+ display:flex;justify-content:space-around;
+ padding:8px 4px;border-top:1px solid #2f3d2f;z-index:20;
+}
+nav button{
+ background:transparent;color:#9ca89c;
+ padding:6px 6px;font-size:11px;font-weight:700;
+}
+nav button.active{color:#a3ff12}
+nav span{display:block;font-size:19px;margin-bottom:3px}
+.small{font-size:11.5px;color:#8a968a;margin-top:6px}
+footer{text-align:center;padding:18px;color:#647064;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">FITZONE</div>
+ <span>⚡ RIU FITNESS • ROCKY AI</span>
+</header>
+
+<!-- HOME -->
+<div class="page active" id="home">
+ <div class="hero">
+  <img id="heroBg" class="bg" alt="" />
+  <div class="hero-inner">
+   <h1>WELCOME TO<br><span>FITZONE</span></h1>
+   <p>Your fitness, muscle visuals & Rocky AI coach.</p>
+   <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+    <button onclick="showPage('rocky')" style="flex:1">TALK TO ROCKY 🤖</button>
+    <label class="sm" style="background:#1c261c;color:#fff;border:1px solid #3c4f3c;border-radius:10px;padding:11px 12px;cursor:pointer;font-weight:700;font-size:12px">
+     Set Banner Photo
+     <input type="file" id="bannerUpload" accept="image/*" style="display:none">
+    </label>
+   </div>
+  </div>
+ </div>
+
+ <!-- Quick Steps & Water -->
+ <div class="card" style="margin-bottom:14px">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <h3 style="margin:0;color:#a3ff12">DAILY TRACKER</h3>
+   <span class="stat-pill"><b id="homeSteps">0</b> / 10k steps</span>
+  </div>
+  <div class="bar"><i id="stepsBar"></i></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+   <button class="sm ghost" onclick="addSteps(500)">+500 Steps</button>
+   <button class="sm ghost" onclick="addSteps(1000)">+1000 Steps</button>
+   <button class="sm ghost" onclick="addWater(0.5)">+0.5L Water</button>
+   <button class="sm ghost" onclick="resetDaily()">Reset</button>
+  </div>
+  <div class="stat-row">
+   <span class="stat-pill">Water: <b id="homeWater">0.0</b> / 4.0L</span>
+   <span class="stat-pill">BMI: <b id="homeBmi">--</b></span>
+  </div>
+ </div>
+
+ <h2>EXPLORE</h2>
+ <div class="grid">
+  <div class="card" onclick="showPage('workouts')">
+   <div class="emoji">💪</div><h3>Workouts</h3>
+   <p>Exercises & target photos</p>
+  </div>
+  <div class="card" onclick="showPage('muscles')">
+   <div class="emoji">🧬</div><h3>Muscles</h3>
+   <p>Anatomy & custom pics</p>
+  </div>
+  <div class="card" onclick="showPage('meals')">
+   <div class="emoji">🥗</div><h3>Meal Guide</h3>
+   <p>Food nutrition info</p>
+  </div>
+  <div class="card" onclick="showPage('bmi')">
+   <div class="emoji">📊</div><h3>BMI Calc</h3>
+   <p>Height & weight check</p>
+  </div>
+ </div>
+</div>
+
+<!-- WORKOUTS -->
+<div class="page" id="workouts">
+ <h2>WORKOUT LIBRARY 💪</h2>
+ <div class="preview-box">
+  <img id="wkImg" alt="Muscle">
+  <div style="flex:1">
+   <div style="font-size:11px;color:#a3ff12;font-weight:800;letter-spacing:.5px">TARGET MUSCLE</div>
+   <div id="wkTitle" style="font-size:16px;font-weight:800;margin-top:2px">Push Up</div>
+   <div id="wkMuscle" style="font-size:12.5px;color:#cbd5e1">Pectoralis Major (Chest)</div>
+   <div id="wkFunc" style="font-size:11.5px;color:#94a3b8;margin-top:2px">Chest pushing strength</div>
+  </div>
+ </div>
+ <div id="workoutList"></div>
+</div>
+
+<!-- MUSCLES -->
+<div class="page" id="muscles">
+ <h2>HUMAN MUSCLES 🧬</h2>
+ <p style="margin-bottom:10px">Tap any muscle to see its photo. You can also upload your own muscle photo.</p>
+ <div class="preview-box">
+  <img id="musImg" alt="Selected Muscle">
+  <div style="flex:1">
+   <div id="musName" style="font-size:16px;font-weight:800;color:#a3ff12">Chest</div>
+   <div id="musSci" style="font-size:12.5px;color:#cbd5e1">Pectoralis Major</div>
+   <div id="musFunc" style="font-size:11.5px;color:#94a3b8;margin-top:2px">Push movements</div>
+   <label class="sm" style="display:inline-block;margin-top:6px;background:#1f2b1f;color:#fff;border:1px solid #3a4f3a;border-radius:8px;padding:5px 9px;font-size:11px;cursor:pointer">
+    Upload Photo
+    <input type="file" id="musclePhotoInput" accept="image/*" style="display:none">
+   </label>
+  </div>
+ </div>
+ <div class="grid" id="muscleList"></div>
+</div>
+
+<!-- MEALS -->
+<div class="page" id="meals">
+ <h2>MEAL ANALYSIS 🥗</h2>
+ <p>Enter a food name to learn about its nutrients.</p>
+ <input id="food" placeholder="Example: Rice, egg, banana, oats, chicken">
+ <button class="wide" onclick="analyseFood()">ANALYSE FOOD</button>
+ <div class="chat" id="mealResult">Rocky: Tell me about your meal!</div>
+ <p class="small">Educational nutrition information only. Not a medical assessment.</p>
+</div>
+
+<!-- BMI -->
+<div class="page" id="bmi">
+ <h2>BMI CALCULATOR 📊</h2>
+ <div class="card">
+  <h3>Check Your BMI</h3>
+  <input id="bmiH" type="number" placeholder="Height in cm (e.g. 170)" value="170">
+  <input id="bmiW" type="number" placeholder="Weight in kg (e.g. 70)" value="70">
+  <button class="wide" onclick="calcBMI()">CALCULATE BMI</button>
+  <div class="chat" id="bmiResult" style="min-height:60px;margin-bottom:8px">Enter height and weight above.</div>
+  <p class="small">For people under 20, BMI interpretation needs age- and sex-specific growth charts. A healthcare professional can interpret it correctly.</p>
+ </div>
+</div>
+
+<!-- ROCKY AI -->
+<div class="page" id="rocky">
+ <h2>🤖 ROCKY AI</h2>
+ <div class="hero" style="padding:18px">
+  <h1 style="font-size:22px">HELLO! I'M <span>ROCKY</span></h1>
+  <p>Your fitness & workout assistant.</p>
+ </div>
+ <div class="chat" id="rockyAnswer">Rocky: Hello! Ask me about muscles, workouts, steps, BMI or meals. (Save a Gemini API key in Profile for live AI replies!)</div>
+ <input id="question" placeholder="Ask Rocky something..." onkeydown="if(event.key==='Enter')askRocky()">
+ <button class="wide" onclick="askRocky()">SEND MESSAGE</button>
+ <p class="small">Uses Gemini 3.5 Flash Lite when your key is saved in Profile.</p>
+</div>
+
+<!-- PROFILE -->
+<div class="page" id="profile">
+ <h2>MY PROFILE & API 👤</h2>
+ <div class="card">
+  <h3>FITZONE MEMBER</h3>
+  <input id="userName" placeholder="Your name (e.g. Razan)">
+  <input id="apiKey" type="password" placeholder="Gemini API Key (saved locally only)">
+  <button class="wide" onclick="saveProfile()">SAVE PROFILE & KEY</button>
+  <p class="small" id="saveMsg">Your key is stored only in this browser.</p>
+ </div>
+</div>
+
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home',this)"><span>🏠</span>Home</button>
+ <button data-page="workouts" onclick="showPage('workouts',this)"><span>💪</span>Workout</button>
+ <button data-page="meals" onclick="showPage('meals',this)"><span>🥗</span>Meals</button>
+ <button data-page="rocky" onclick="showPage('rocky',this)"><span>🤖</span>Rocky</button>
+ <button data-page="profile" onclick="showPage('profile',this)"><span>👤</span>Profile</button>
+</nav>
+
+<footer>FITZONE • POWERED BY ROCKY</footer>
+
+<script>
+const MUSCLE_SVG = {
+ Chest:[100,84,22], Back:[100,96,24], Shoulder:[66,80,14],
+ Biceps:[56,108,13], Triceps:[144,108,13], Arms:[56,108,13],
+ Abs:[100,126,18], Core:[100,126,18], Legs:[100,166,24],
+ Hamstrings:[100,166,22], Glutes:[100,148,18], Calves:[100,188,12]
+};
+
+function makeSvg(group){
+ const p = MUSCLE_SVG[group] || [100,100,20];
+ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210">
+  <rect width="200" height="210" fill="#0d130d"/>
+  <circle cx="100" cy="40" r="15" fill="#293829"/>
+  <path d="M60 72 Q100 58 140 72 L154 136 L127 136 L122 196 L104 196 L102 146 L98 146 L96 196 L78 196 L73 136 L46 136 Z" fill="#1b261b"/>
+  <circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="#a3ff12" fill-opacity="0.88" stroke="#ffffff" stroke-width="2.5"/>
+ </svg>`;
+ return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+let state = JSON.parse(localStorage.getItem("fitzone_state") || '{"steps":0,"water":0,"bmi":null,"name":"","musclePics":{}}');
+state.musclePics = state.musclePics || {};
+let selectedMuscle = "Chest";
+
+const savedBanner = localStorage.getItem("fitzone_banner");
+if(savedBanner) document.getElementById("heroBg").src = savedBanner;
+document.getElementById("userName").value = state.name || "";
+document.getElementById("apiKey").value = localStorage.getItem("fitzone_key") || "";
+
+document.getElementById("bannerUpload").onchange = (e)=>{
+ const f = e.target.files[0]; if(!f) return;
+ const r = new FileReader();
+ r.onload = ()=>{ localStorage.setItem("fitzone_banner", r.result); document.getElementById("heroBg").src = r.result; };
+ r.readAsDataURL(f);
+};
+
+document.getElementById("musclePhotoInput").onchange = (e)=>{
+ const f = e.target.files[0]; if(!f) return;
+ const r = new FileReader();
+ r.onload = ()=>{
+  state.musclePics[selectedMuscle] = r.result;
+  saveState();
+  document.getElementById("musImg").src = r.result;
+ };
+ r.readAsDataURL(f);
+};
+
+function saveState(){ localStorage.setItem("fitzone_state", JSON.stringify(state)); updateHud(); }
+function updateHud(){
+ const s = state.steps || 0;
+ document.getElementById("homeSteps").textContent = s.toLocaleString();
+ document.getElementById("stepsBar").style.width = Math.min(100,(s/10000)*100) + "%";
+ document.getElementById("homeWater").textContent = (state.water || 0).toFixed(1);
+ document.getElementById("homeBmi").textContent = state.bmi || "--";
+}
+function addSteps(n){ state.steps = (state.steps||0)+n; saveState(); }
+function addWater(v){ state.water = Math.min(4, +((state.water||0)+v).toFixed(1)); saveState(); }
+function resetDaily(){ state.steps=0; state.water=0; saveState(); }
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ let active=btn||document.querySelector('nav button[data-page="'+id+'"]');
+ if(active) active.classList.add('active');
+ window.scrollTo(0,0);
+}
+
+const workouts={
+ Chest:[
+  ["Push Up","Pectoralis Major","Chest pushing strength"],
+  ["Bench Press","Pectoralis Major","Chest and arm strength"],
+  ["Chest Fly","Pectoralis Major","Chest muscle control"]
+ ],
+ Back:[
+  ["Lat Pulldown","Latissimus Dorsi","Back pulling strength"],
+  ["Seated Row","Rhomboids, Trapezius","Upper back strength"],
+  ["Pull Up","Latissimus Dorsi","Back and arm strength"]
+ ],
+ Shoulder:[
+  ["Shoulder Press","Deltoid","Shoulder strength"],
+  ["Lateral Raise","Middle Deltoid","Shoulder width & control"],
+  ["Front Raise","Anterior Deltoid","Front shoulder strength"]
+ ],
+ Arms:[
+  ["Bicep Curl","Biceps Brachii","Elbow flexion"],
+  ["Hammer Curl","Brachialis","Arm thickness & grip"],
+  ["Triceps Pushdown","Triceps Brachii","Elbow extension"]
+ ],
+ Legs:[
+  ["Squat","Quadriceps, Gluteus Maximus","Overall leg strength"],
+  ["Leg Curl","Hamstrings","Knee flexion"],
+  ["Calf Raise","Gastrocnemius, Soleus","Ankle movement"]
+ ],
+ Core:[
+  ["Plank","Core muscles","Core stability"],
+  ["Crunch","Rectus Abdominis","Trunk flexion"],
+  ["Dead Bug","Deep core muscles","Core coordination"]
+ ]
+};
+
+function selectWorkout(group, w, el){
+ document.querySelectorAll("#workoutList .card").forEach(c=>c.classList.remove("selected"));
+ if(el) el.classList.add("selected");
+ document.getElementById("wkTitle").textContent = w[0];
+ document.getElementById("wkMuscle").textContent = `${w[1]} (${group})`;
+ document.getElementById("wkFunc").textContent = w[2];
+ document.getElementById("wkImg").src = state.musclePics[group] || makeSvg(group);
+}
+
+let workoutHTML="";
+Object.keys(workouts).forEach(group=>{
+ workoutHTML+=`<h2>${group}</h2><div class='grid'>`;
+ workouts[group].forEach(w=>{
+  const safe = JSON.stringify(w).replace(/"/g,'&quot;');
+  workoutHTML+=`<div class="card" onclick='selectWorkout("${group}", ${safe}, this)'>
+   <h3>${w[0]}</h3>
+   <p>${w[1]}</p>
+  </div>`;
+ });
+ workoutHTML+="</div>";
+});
+document.getElementById("workoutList").innerHTML=workoutHTML;
+document.getElementById("wkImg").src = makeSvg("Chest");
+
+const muscles=[
+ ["Chest","Pectoralis Major","Push movements"],
+ ["Back","Latissimus Dorsi","Pull movements"],
+ ["Shoulder","Deltoid","Arm movement"],
+ ["Biceps","Biceps Brachii","Bending the elbow"],
+ ["Triceps","Triceps Brachii","Straightening the elbow"],
+ ["Abs","Rectus Abdominis","Trunk movement"],
+ ["Legs","Quadriceps","Knee extension"],
+ ["Hamstrings","Hamstrings","Knee flexion"],
+ ["Glutes","Gluteus Maximus","Hip extension"],
+ ["Calves","Gastrocnemius","Ankle movement"]
+];
+
+function selectMuscle(m, el){
+ selectedMuscle = m[0];
+ document.querySelectorAll("#muscleList .card").forEach(c=>c.classList.remove("selected"));
+ if(el) el.classList.add("selected");
+ document.getElementById("musName").textContent = m[0];
+ document.getElementById("musSci").textContent = m[1];
+ document.getElementById("musFunc").textContent = m[2];
+ document.getElementById("musImg").src = state.musclePics[m[0]] || makeSvg(m[0]);
+}
+
+document.getElementById("muscleList").innerHTML = muscles.map(m=>{
+ const safe = JSON.stringify(m).replace(/"/g,'&quot;');
+ return `<div class="card" onclick='selectMuscle(${safe}, this)'>
+  <h3>${m[0]}</h3><p>${m[1]}</p>
+ </div>`;
+}).join("");
+document.getElementById("musImg").src = makeSvg("Chest");
+
+function calcBMI(){
+ const h = parseFloat(document.getElementById("bmiH").value);
+ const w = parseFloat(document.getElementById("bmiW").value);
+ if(!h||!w) return;
+ const bmi = +(w/((h/100)**2)).toFixed(1);
+ state.bmi = bmi;
+ saveState();
+ let cat = bmi<18.5?"Underweight":bmi<25?"Normal range":bmi<30?"Overweight":"Obese";
+ document.getElementById("bmiResult").innerText = `Rocky: Your BMI is ${bmi} (${cat}). Height: ${h}cm, Weight: ${w}kg.`;
+}
+
+function analyseFood(){
+ let food=document.getElementById("food").value.toLowerCase().trim();
+ let result=document.getElementById("mealResult");
+ if(!food){result.innerText="Rocky: Enter a food name first.";return;}
+ let info={
+  rice:"Rice provides carbohydrates, a primary energy source.",
+  egg:"Eggs provide high-quality protein, healthy fats, and key vitamins.",
+  oats:"Oats provide complex carbs, soluble fiber, and steady energy.",
+  banana:"Bananas provide carbohydrates, fiber, and potassium.",
+  milk:"Milk provides protein, calcium, and essential nutrients.",
+  apple:"Apples provide fiber, carbohydrates, and vitamin C.",
+  chicken:"Chicken provides lean protein and several B vitamins."
+ };
+ let answer=info[food]||"Not in the quick demo list. Try rice, egg, oats, banana, milk, apple, or chicken — or ask Rocky AI.";
+ result.innerText="Rocky: "+answer;
+}
+
+function saveProfile(){
+ state.name = document.getElementById("userName").value.trim();
+ localStorage.setItem("fitzone_key", document.getElementById("apiKey").value.trim());
+ saveState();
+ document.getElementById("saveMsg").textContent = "Saved locally on this device!";
+}
+
+async function askRocky(){
+ let q = document.getElementById("question").value.trim();
+ let box = document.getElementById("rockyAnswer");
+ if(!q){ box.innerText = "Rocky: Please enter a question!"; return; }
+
+ const key = localStorage.getItem("fitzone_key") || "";
+ if(!key){
+  let ql = q.toLowerCase();
+  let a = "Add your Gemini API key in Profile for full AI coaching! I can explain muscles, workouts, steps, BMI, and food.";
+  if(ql.includes("chest")) a="Chest: Pectoralis Major is the main chest muscle.";
+  else if(ql.includes("back")) a="Back: Latissimus Dorsi, Trapezius, and Rhomboids.";
+  else if(ql.includes("bicep")) a="Biceps Brachii sits at the front of the upper arm.";
+  else if(ql.includes("hello")||ql.includes("hi")) a=`Hello ${state.name||""}! Welcome to FITZONE. I'm Rocky!`;
+  box.innerText = "Rocky: " + a;
+  return;
+ }
+
+ box.innerText = "Rocky is thinking...";
+ const sys = `You are ROCKY, the AI coach inside FITZONE. User: ${state.name||"Member"}. Steps: ${state.steps||0}/10000. Water: ${state.water||0}/4.0L. BMI: ${state.bmi||"not calculated"}. Keep answers concise, motivating, and practical.`;
+ try {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`,{
+   method:"POST", headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({contents:[{parts:[{text:`${sys}\n\nUser: ${q}`}]}]})
+  });
+  const d = await r.json();
+  box.innerText = "Rocky: " + (d?.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(d));
+ } catch(e){ box.innerText = "Rocky Error: " + e.message; }
+}
+
+updateHud();
+</script>
+</body>
+</html>
+
